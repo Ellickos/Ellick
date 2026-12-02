@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Народная экскурсия: народы Удмуртии</title>
+    <meta
+      name="description"
+      content="Интерактивная экскурсия для детей 8–14 лет: вместе с Эликом узнаём, как живут русские и татары в Сарапуле, Ижевске, Можге и Глазове."
+    />
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/intro.css" />
+    <link rel="stylesheet" href="css/map.css" />
+    <link rel="stylesheet" href="css/scenes.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/quiz.css" />
+    <link rel="stylesheet" href="css/games.css" />
+    <link rel="stylesheet" href="css/progress.css" />
+  </head>
+  <body>
+    <main>
+      <section id="intro" class="view on">
+        <div class="introrow">
+          <div class="stage" id="stage">
+            <img class="wave" id="wave" alt="Элик машет рукой" /><img
+              class="talk"
+              id="talk"
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+          <div class="right">
+            <h1 class="title" id="title">Народная экскурсия: народы Удмуртии</h1>
+            <div class="bubble" id="bub">
+              <p id="txt"></p>
+              <button class="btn" id="go" type="button">Показать карту</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="world" class="view" aria-label="Карта Удмуртии">
+        <div class="side" id="side">
+          <img class="elikmini" id="mini" alt="Элик" />
+          <div class="facts" id="facts" aria-live="polite"></div>
+        </div>
+        <div class="mapwrap">
+          <div class="road" id="road" aria-label="Маршрут экскурсии"></div>
+          <div class="map" id="map"><img class="base" id="base" alt="" /></div>
+          <div class="list" id="list"></div>
+        </div>
+      </section>
+      <section id="dk" class="view">
+        <div class="page">
+          <div class="head">
+            <button class="back" data-go="map" type="button">← К карте</button>
+            <h2>ДК Электрон</h2>
+          </div>
+          <div class="say">
+            <img class="eh" alt="" />
+            <p>
+              Это ДК Электрон - главное здание, где собрались народы. Сегодня у нас в гостях татары
+              и русские. Выбери костюм, и я проведу тебя в дом!
+            </p>
+          </div>
+          <div class="dkst">
+            <img class="bg" id="dkbg" alt="Здание ДК Электрон" />
+            <button class="fig t" data-go="dk-tatar" type="button">
+              <img id="ct" alt="Татарский народный костюм" /><span>Татарский костюм</span>
+            </button>
+            <button class="fig r" data-go="dk-russian" type="button">
+              <img id="cr" alt="Русский народный костюм" /><span>Русский костюм</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="izh" class="view">
+        <div class="page">
+          <div class="head">
+            <button class="back" data-go="map" type="button">← К карте</button>
+            <h2>Ижевск</h2>
+          </div>
+          <div class="say">
+            <img class="eh" alt="" />
+            <p>
+              Мы в Ижевске! Нажми на татарские костюмы - попадёшь на Сабантуй, на русские - на
+              Масленицу.
+            </p>
+          </div>
+          <div class="dkst">
+            <img class="bg" id="izhbg" alt="Вечерний Ижевск и Свято-Михайловский собор" />
+            <button class="fig t" data-go="sab" type="button">
+              <img class="ct" alt="Татарские народные костюмы" /><span>Татары: Сабантуй</span>
+            </button>
+            <button class="fig r" data-go="mas" type="button">
+              <img class="cr" alt="Русские народные костюмы" /><span>Русские: Масленица</span>
+            </button>
+          </div>
+          <div class="izfoot" id="izhfoot" hidden>
+            <span class="chip">Праздники осмотрены <i>✓</i></span
+            ><button class="btn next" id="izhGame" type="button">Сыграть в игру</button>
+          </div>
+        </div>
+      </section>
+      <section id="moz" class="view">
+        <div class="page">
+          <div class="head">
+            <button class="back" data-go="map" type="button">← К карте</button>
+            <h2>Можга</h2>
+          </div>
+          <div class="say">
+            <img class="eh" alt="" />
+            <p>
+              Мы в Можге! На знаке города - стеклодув: Можга выросла вокруг стекольного завода.
+              Нажми на татарский костюм - увидишь мечеть, на русский - православный храм.
+            </p>
+          </div>
+          <div class="dkst mz">
+            <img class="bg" id="mozbg" alt="Памятный знак «Можга» со стеклодувом" />
+            <button class="fig t" data-go="moz-tatar" type="button">
+              <img class="ct" alt="Татарский народный костюм" /><span>Татары: мечеть</span>
+            </button>
+            <button class="fig r" data-go="moz-russian" type="button">
+              <img class="cr" alt="Русский народный костюм" /><span>Русские: храм</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="gl" class="view">
+        <div class="page">
+          <div class="head">
+            <button class="back" data-go="map" type="button">← К карте</button>
+            <h2>Глазов</h2>
+          </div>
+          <div class="say">
+            <img class="eh" alt="" />
+            <p>
+              Мы в Глазове! Его план нарисовали в форме глаза: улицы-«ресницы» расходятся от центра.
+              Нажми на татарский костюм - зайдёшь в краеведческий музей, на русский - увидишь
+              православный собор.
+            </p>
+          </div>
+          <div class="dkst mz">
+            <img class="bg" id="glbg" alt="Центр Глазова сверху" />
+            <button class="fig t" data-go="gl-tatar" type="button">
+              <img class="ct" alt="Татарский народный костюм" /><span>Татары: музей</span>
+            </button>
+            <button class="fig r" data-go="gl-russian" type="button">
+              <img class="cr" alt="Русский народный костюм" /><span>Русские: собор</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="place" class="view">
+        <div class="page">
+          <div class="head">
+            <button class="back" id="plback" data-go="moz" type="button">← Выбрать костюм</button>
+            <h2 id="plt"></h2>
+          </div>
+          <div class="place">
+            <div class="izst" id="plst"><img class="izimg" id="plimg" alt="" /></div>
+            <div class="story" id="story" aria-live="polite">
+              <div class="who"><img class="eh" alt="" /><b>Элик рассказывает</b></div>
+              <div id="plbody"></div>
+              <small class="src" id="plsrc"></small
+              ><small class="hintskip" id="plskip">Нажми на текст - покажу всё сразу.</small>
+            </div>
+          </div>
+          <div class="izfoot" id="plfoot" hidden>
+            <span class="chip" id="plchip" aria-live="polite"></span
+            ><button class="btn next" id="plnext" type="button" hidden></button>
+          </div>
+        </div>
+      </section>
+      <section id="izba" class="view">
+        <div class="page">
+          <div class="head">
+            <button class="back" id="izback" type="button">← Выбрать костюм</button>
+            <h2 id="izt"></h2>
+          </div>
+          <div class="say">
+            <img class="eh" alt="" />
+            <p id="izsay"></p>
+          </div>
+          <div class="izst" id="izst"><img class="izimg" id="izimg" alt="" /></div>
+          <div class="izfoot" id="izfoot" hidden>
+            <span class="chip" id="izchip" aria-live="polite"></span
+            ><button class="btn next" id="iznext" type="button" hidden></button>
+          </div>
+        </div>
+      </section>
+      <section id="quiz" class="view">
+        <div class="page">
+          <div class="head">
+            <button class="back" data-go="dk" type="button">← К избам</button>
+            <h2>Викторина: татарский дом и русская изба</h2>
+          </div>
+          <div class="qz-say" id="qzSay">
+            <img id="qzElik" alt="Элик" />
+            <p id="qzSayText" aria-live="polite"></p>
+          </div>
+          <div class="qz-card enter" id="qzCard">
+            <div class="qz-dots" id="qzDots"></div>
+            <p class="qz-q" id="qzQ"></p>
+            <div class="qz-opts" id="qzOpts"></div>
+            <p class="qz-expl" id="qzExpl" hidden></p>
+            <button class="btn" id="qzNext" type="button" hidden>Дальше</button>
+          </div>
+          <div class="qz-card qz-end" id="qzEnd" hidden>
+            <h3>Все пять заданий решены!</h3>
+            <div class="qz-stars" id="qzStars" aria-hidden="true"></div>
+            <p id="qzRes"></p>
+            <div class="row">
+              <button class="btn" id="qzMap" type="button">К карте Удмуртии</button
+              ><button class="back" id="qzAgain" type="button">Пройти ещё раз</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div
+      class="gmov"
+      id="gmov"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gmT"
+      aria-hidden="true"
+    >
+      <div class="gmbox">
+        <button class="gmx" id="gmX" type="button" aria-label="Закрыть игру">×</button>
+        <h3 id="gmT">Сабантуй: борьба көрәш</h3>
+        <div class="gmsay">
+          <img id="gmElik" alt="" />
+          <p id="gmSayT" aria-live="polite"></p>
+        </div>
+        <div class="gmarena">
+          <svg viewBox="0 0 600 300" role="img" aria-label="Два борца на Сабантуе борются в кругу">
+            <defs>
+              <g id="wr">
+                <ellipse cx="4" cy="3" rx="42" ry="7" fill="rgba(0,0,0,.18)" />
+                <path
+                  d="M-8 -78 L-20 -2"
+                  stroke="#2b3a55"
+                  stroke-width="17"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <path
+                  d="M6 -78 L26 -2"
+                  stroke="#2b3a55"
+                  stroke-width="17"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <ellipse cx="-22" cy="0" rx="13" ry="5" fill="#3b2a1a" />
+                <ellipse cx="30" cy="0" rx="13" ry="5" fill="#3b2a1a" />
+                <rect x="-22" y="-132" width="44" height="64" rx="16" fill="var(--c)" />
+                <rect
+                  x="-23"
+                  y="-94"
+                  width="46"
+                  height="10"
+                  rx="3"
+                  fill="#fff"
+                  stroke="#c0392b"
+                  stroke-width="2"
+                />
+                <path
+                  d="M-2 -118 L40 -90"
+                  stroke="var(--c)"
+                  stroke-width="13"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <path
+                  d="M10 -120 L50 -96"
+                  stroke="var(--c)"
+                  stroke-width="13"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <circle cx="42" cy="-91" r="7" fill="#f2c9a0" />
+                <circle cx="52" cy="-97" r="7" fill="#f2c9a0" />
+                <circle cx="4" cy="-150" r="16" fill="#f2c9a0" />
+                <path d="M-12 -156 A16 16 0 0 1 20 -156 Z" fill="var(--cap)" />
+                <path d="M-12 -156 H20" stroke="#fff" stroke-width="3" />
+                <circle cx="11" cy="-148" r="2" fill="#2b3a55" />
+                <path
+                  d="M8 -141 q5 4 10 0"
+                  stroke="#7a3b2e"
+                  stroke-width="2"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </g>
+            </defs>
+            <rect width="600" height="300" fill="#cfeaf8" />
+            <path d="M0 22 Q300 62 600 22" stroke="#6b4a2b" stroke-width="3" fill="none" />
+            <g id="gmFlags"></g>
+            <rect y="188" width="600" height="112" fill="#8cc86f" />
+            <ellipse
+              cx="300"
+              cy="237"
+              rx="236"
+              ry="48"
+              fill="#e4d8c6"
+              stroke="#fff"
+              stroke-width="8"
+            />
+            <ellipse
+              cx="300"
+              cy="237"
+              rx="210"
+              ry="40"
+              fill="none"
+              stroke="rgba(150,110,50,.35)"
+              stroke-width="2"
+              stroke-dasharray="6 8"
+            />
+            <g id="gmB" class="gmfig">
+              <g class="gmbob" style="animation-delay: 0.22s">
+                <use href="#wr" transform="scale(-1,1)" style="--c: #c0392b; --cap: #1f2d3d" />
+              </g>
+            </g>
+            <g id="gmA" class="gmfig">
+              <g class="gmbob"><use href="#wr" style="--c: #2f8f5b; --cap: #c0392b" /></g>
+            </g>
+          </svg>
+          <div class="gmcount" id="gmCount" aria-hidden="true"></div>
+        </div>
+        <div class="gmmeter" aria-hidden="true">
+          <span>Ты</span>
+          <div class="gmtrack"><i id="gmFill"></i></div>
+          <span>Соперник</span>
+        </div>
+        <button class="btn gmbtn" id="gmPush" type="button">Жми!</button>
+        <div class="gmend" id="gmEnd" hidden>
+          <p id="gmEndT"></p>
+          <div class="row">
+            <button class="btn" id="gmAgain" type="button">Играть ещё</button
+            ><button class="back" id="gmClose" type="button">Вернуться в Ижевск</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="finov" id="fin" role="dialog" aria-modal="true" aria-label="Экскурсия пройдена">
+      <div class="introrow">
+        <div class="stage" id="finStage">
+          <img class="wave" id="finWave" alt="Элик машет рукой" /><img
+            class="talk"
+            id="finTalk"
+            alt=""
+            aria-hidden="true"
+          />
+        </div>
+        <div class="right">
+          <h1 class="title" id="finTitle">Молодец! Экскурсия пройдена!</h1>
+          <div class="bubble" id="finBub">
+            <p id="finTxt"></p>
+            <div class="row" id="finRow">
+              <button class="btn" id="finMap" type="button">К карте Удмуртии</button
+              ><button class="back" id="finAgain" type="button">Пройти заново</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="gmov"
+      id="pzov"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pzT"
+      aria-hidden="true"
+    >
+      <div class="gmbox">
+        <button class="gmx" id="pzX" type="button" aria-label="Закрыть пазл">×</button>
+        <h3 id="pzT">Пазл: храм Архангела Михаила</h3>
+        <div class="gmsay">
+          <img id="pzElik" alt="" />
+          <p id="pzSay" aria-live="polite"></p>
+        </div>
+        <div class="pzboard" id="pzBoard" role="group" aria-label="Пазл из 16 кусочков"></div>
+        <div class="gmmeter pzinfo">
+          <span id="pzCnt" aria-live="polite"></span
+          ><button class="back" id="pzPeek" type="button">👁 Подсказка</button>
+        </div>
+        <div class="gmend pzend" id="pzEnd" hidden>
+          <p id="pzEndT"></p>
+          <div class="row">
+            <button class="btn" id="pzMap" type="button">К карте: Глазов →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/assets.js"></script>
+    <script src="js/core.js"></script>
+    <script src="data/cities.js"></script>
+    <script src="data/hotspots.js"></script>
+    <script src="data/places.js"></script>
+    <script src="data/quiz.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/izba.js"></script>
+    <script src="js/places.js"></script>
+    <script src="js/izba-progress.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/game-wrestling.js"></script>
+    <script src="js/place-progress.js"></script>
+    <script src="js/puzzle.js"></script>
+    <script src="js/roadmap.js"></script>
+    <script src="js/finale.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/intro.js"></script>
+  </body>
+</html>

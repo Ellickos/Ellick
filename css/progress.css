@@ -1,0 +1,86 @@
+/* роадмап и финал*/
+.road {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0 auto 12px;
+  max-width: 880px;
+}
+.road i {
+  font-style: normal;
+  color: #8a99a8;
+  font-weight: 700;
+}
+.rd {
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  background: #e7ecf1;
+  color: #6b7b8b;
+  box-shadow: 0 4px 10px rgba(31, 45, 61, 0.08);
+}
+.rd.done {
+  background: #1f7a46;
+  color: #fff;
+}
+.rd.now {
+  background: linear-gradient(135deg, #3b82bf, #1f5f8b);
+  color: #fff;
+  animation: nudge 2.6s ease-in-out infinite;
+}
+.list button.soon {
+  cursor: not-allowed;
+}
+.list button.lock {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.list button.lock:hover {
+  background: #fff;
+  color: var(--accent);
+}
+.ov g.next {
+  animation: pls 2s ease-in-out infinite;
+}
+@keyframes pls {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.finov {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: auto;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1100px 560px at 6% -8%, #e6eff7 0, transparent 62%),
+    radial-gradient(900px 560px at 104% 2%, #f3ebee 0, transparent 58%);
+}
+.finov.on {
+  display: flex;
+}
+.finov .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s var(--ease);
+}
+.finov .row.show {
+  opacity: 1;
+  pointer-events: auto;
+}

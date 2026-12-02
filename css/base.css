@@ -1,0 +1,94 @@
+:root {
+  --bg: #f6f8fb;
+  --ink: #1f2d3d;
+  --card: #fff;
+  --accent: #1f5f8b;
+  --blue: #3b82bf;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #f6f8fb;
+    --ink: #1f2d3d;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    18px/1.5 "Segoe UI",
+    system-ui,
+    Arial,
+    sans-serif;
+  overflow-x: hidden;
+}
+main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.view {
+  display: none;
+  width: 100%;
+}
+.view.on {
+  display: block;
+}
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 3px;
+}
+button {
+  font: inherit;
+}
+.btn {
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 26px;
+  cursor: pointer;
+  transition:
+    opacity 1.2s var(--ease),
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+html {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn {
+  position: relative;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 8px;
+}
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(31, 95, 139, 0.35);
+}
+.back {
+  background: #fff;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 6px 18px;
+  cursor: pointer;
+}
